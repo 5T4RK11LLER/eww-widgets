@@ -1,0 +1,29 @@
+(defpoll airplane_status :interval "3s" "nmcli networking")
+
+(defpoll dnd-status :interval "2s" :initial "off"
+  "makoctl mode | grep -q do-not-disturb && echo on || echo off")
+
+(defpoll mute-status :interval "1s" :initial "off"
+  "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo on || echo off")
+
+(defpoll mic-mute-status :interval "1s" :initial "off"
+  "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo on || echo off")
+
+(defwidget quick-actions []
+  (box :class "quick-actions" :orientation "h" :space-evenly true :hexpand true :spacing 8
+    (button :class {airplane_status == "disabled" ? "qa-btn qa-1 active" : "qa-btn qa-1"} 
+        :onclick "if [ \"$(nmcli networking)\" = \"enabled\" ]; then nmcli networking off; else rfkill unblock all && nmcli networking on; fi"
+        (label :text {airplane_status == "disabled" ? "󰗕" : "󰤨"} :halign "center" :hexpand true))
+
+    (button :class {bt_power == "false" ? "qa-btn qa-2 bt-off" : "qa-btn qa-2"} 
+            :onclick "~/.config/eww/scripts/bt-toggle.sh &" 
+    (label :text {bt_power == "true" ? "󰂯" : "󰂲"} :halign "center" :hexpand true))
+
+    (button :class {dnd-status == "on" ? "qa-btn qa-3 no-notfy" : "qa-btn qa-3"} :onclick "makoctl mode -t do-not-disturb"
+    (label :text {dnd-status == "on" ? "󰂛" : "󰂚"} :halign "center" :hexpand true))
+
+    (button :class {mute-status == "on" ? "qa-btn qa-4 silense" : "qa-btn qa-4"} :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    (label :text {mute-status == "on" ? "" : ""} :halign "center" :hexpand true))
+
+    (button :class {mic-mute-status == "on" ? "qa-btn qa-5 muted" : "qa-btn qa-5"} :onclick "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    (label :text {mic-mute-status == "on" ? "" : ""} :halign "center" :hexpand true))))

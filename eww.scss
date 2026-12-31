@@ -1,0 +1,19 @@
+// Punto de entrada de estilos: solo importa.
+
+// 1) Colores generados por pigmento ($bg, $fg, $primary, $accent1..6, $red...)
+//    Se cambia con `pigmento`; no hay que editarlo.
+@import "../hypr/generated/colors.scss";
+
+// 2) Estilos base compartidos por todos los widgets
+@import "styles/base.scss";
+
+// 3) Widgets (uno por línea)
+@import "widgets/dashboard/dashboard.scss";
+@import "widgets/dashboard/profile.scss";
+@import "widgets/dashboard/app-grid.scss";
+@import "widgets/dashboard/quick-actions.scss";
+@import "widgets/dashboard/system-stats.scss";
+@import "./widgets/wifi/wifi.scss";
+@import "./widgets/bluetooth/bluetooth.scss";
+
+@import "styles/glass.scss";

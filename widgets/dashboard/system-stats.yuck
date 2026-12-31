@@ -1,0 +1,22 @@
+(defpoll cpu-usage :interval "2s" :initial "0"
+  "top -bn1 | grep 'Cpu(s)' | sed 's/.*, *\\([0-9.]*\\)%* id.*/\\1/' | awk '{printf \"%d\", 100 - $1}'")
+
+(defpoll ram-usage :interval "2s" :initial "0"
+  "free | awk '/Mem/{printf \"%d\", $3/$2 * 100}'")
+
+(defpoll disk-usage :interval "10s" :initial "0"
+  "df -h / | awk 'NR==2{print $5}' | tr -d '%'")
+
+(defwidget stat-row [icon label value]
+  (box :class "stat-row" :orientation "v" :space-evenly false :spacing 4
+    (box :orientation "h" :space-evenly false :spacing 6
+      (label :class "stat-icon" :text icon)
+      (label :class "stat-label" :text label)
+      (label :class "stat-value" :text "${value}%" :hexpand true :halign "end"))
+    (scale :class "stat-bar" :min 0 :max 100 :value value :hexpand true)))
+
+(defwidget system-stats []
+  (box :class "system-stats" :orientation "v" :space-evenly false :spacing 10
+    (stat-row :icon "󰻠" :label "CPU" :value cpu-usage)
+    (stat-row :icon "󰍛" :label "RAM" :value ram-usage)
+    (stat-row :icon "󰋊" :label "Disco" :value disk-usage)))

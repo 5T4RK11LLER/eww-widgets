@@ -1,0 +1,84 @@
+.quick-actions {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 10px;
+    background-color: rgba($surface, 0.45);
+}
+
+.qa-btn {
+    font-size: 20px;
+    padding: 6px 0px;
+    transition: all 200ms ease-in-out;
+}
+
+.qa-1 {
+  background-color: $accent1; 
+  color: $bg;
+  padding-right: 7px;
+}
+
+.qa-1:hover {
+  background-color: darken($accent1, 8%);
+}
+
+.qa-2 {
+  background-color: $accent2; 
+  color: $bg;
+}
+
+.qa-2:hover {
+  background-color: darken($accent2, 8%);
+}
+
+.bt-off {
+  background-color: rgba($fg, 0.15);
+  color: $muted;
+}
+
+.qa-3 {
+  background-color: $accent3; 
+  color: $bg;
+  padding-right: 4px;
+}
+
+.qa-3:hover {
+  background-color: darken($accent3, 8%);
+}
+
+.no-notfy{
+  background-color: rgba($fg, 0.15);
+  color: $muted;
+  padding-right: 5px;
+}
+
+.qa-4 {
+  background-color: $accent4; 
+  color: $bg;
+    padding-right: 10px;
+}
+
+.qa-4:hover {
+  background-color: darken($accent4, 8%);
+}
+
+.silense {
+  background-color: rgba($fg, 0.15);
+  color: $muted;
+  padding-left: 4px;
+  font-size: 20px;
+}
+
+.qa-5 {
+  background-color: $accent5; 
+  color: $bg;
+}
+
+.qa-5:hover {
+  background-color: darken($accent5, 8%);
+}
+
+.muted{
+  background-color: rgba($fg, 0.15);
+  color: $muted;
+  padding-right: 9px;
+}

@@ -1,0 +1,11 @@
+; Punto de entrada: solo incluye. Las rutas son relativas a esta carpeta.
+; Para añadir un widget nuevo: crea widgets/<nombre>/ y añade sus includes aquí.
+
+; ── dashboard ──
+(include "./widgets/dashboard/dashboard.yuck")
+(include "./widgets/dashboard/profile.yuck")
+(include "./widgets/dashboard/app-grid.yuck")
+(include "./widgets/dashboard/quick-actions.yuck")
+(include "./widgets/dashboard/system-stats.yuck")
+(include "./widgets/wifi/wifi.yuck")
+(include "./widgets/bluetooth/bluetooth.yuck")

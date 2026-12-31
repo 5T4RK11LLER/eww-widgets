@@ -1,0 +1,30 @@
+(defpoll recording-status :interval "1s" :initial "off" 
+  "pgrep -x wf-recorder > /dev/null && echo on || echo off")
+
+(defwidget app-grid []
+  (box :class "app-grid-container" :orientation "h" :space-evenly true :spacing 15
+    (box :class "app-grid-wrapper" :orientation "v" :space-evenly false :spacing 8
+      (box :class "app-grid" :orientation "h" :space-evenly true
+        (button :class "app-btn"  :onclick "opera-gx & eww close dashboard" "")
+        (button :class "app-btn" :onclick "xdg-open https://youtube.com/ & eww close dashboard" "󰗃"))
+      (box :class "app-grid" :orientation "h" :space-evenly true
+        (button :class "app-btn" :onclick "setsid code /home/starkiller/Proyectos & eww close dashboard" "󰨞")
+        (button :class "app-btn" :onclick "xdg-open https://github.com/5T4RK11LLER & eww close dashboard" "")))
+      
+      (box :class "app-grid-wrapper" :orientation "v" :space-evenly false :spacing 8
+      (box :class "app-grid" :orientation "h" :space-evenly true
+        (button :class "app-btn" 
+        :onclick "eww close dashboard & /home/starkiller/.local/bin/hyprslurp -pq &" "")
+        
+        (button :class "app-btn" 
+        :onclick "eww close dashboard & setsid bash -c 'sleep 0.2; grim -g \"$(slurp)\" - | tee ~/Imágenes/Screenshots/screenshot_$(date +%Y%m%d_%H%M%S).png > /dev/null; notify-send \"Screenshot Guardada\"' &" 
+        "󰄀"))
+ 
+      (box :class "app-grid" :orientation "h" :space-evenly true
+        (button :class "app-btn"  :onclick "protonvpn-app & eww close dashboard" "󰒄")
+        
+        (button :class {recording-status == "on" ? "app-btn record-btn recording" : "app-btn record-btn"} 
+        :onclick "eww close dashboard & setsid bash -c 'if pgrep -x wf-recorder > /dev/null; then pkill -INT -x wf-recorder; notify-send \"Grabación detenida\" \"Guardada en ~/Vídeos\"; else mkdir -p ~/Vídeos; notify-send \"Grabación iniciada\"; wf-recorder -f ~/Vídeos/Capturas/recording_$(date +%Y%m%d_%H%M%S).mp4; fi' &" 
+        {recording-status == "on" ? "" : ""})
+
+      ))))

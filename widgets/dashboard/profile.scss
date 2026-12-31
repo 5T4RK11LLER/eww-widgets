@@ -1,0 +1,58 @@
+.profile-info {
+  background-color: rgba($surface, 0.45);
+  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.user-icon{
+    font-size: 100px;
+    padding-right: 18px;
+}
+
+.power-col {
+  background-color: rgba($surface, 0.45);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.pw-shutdown {
+  background-color: $red;
+  color: $bg;
+  transition: all 200ms ease-in-out;
+}
+
+.pw-shutdown:hover {
+  background-color: darken($red, 8%);
+}
+
+.pw-restart {
+  background-color: $yellow;
+  color: $bg;
+  transition: all 200ms ease-in-out;
+}
+
+.pw-restart:hover {
+  background-color: darken($yellow, 8%);
+}
+
+.pw-logout {
+  background-color: $green;
+  color: $bg;
+  transition: all 200ms ease-in-out;
+}
+
+.pw-logout:hover {
+  background-color: darken($green, 8%);
+}
+
+.pw-sleep {
+  background-color: $cyan;
+  color: $bg;
+  transition: all 200ms ease-in-out;
+}
+
+.pw-sleep:hover {
+  background-color: darken($cyan, 8%);
+}

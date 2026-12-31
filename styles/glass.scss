@@ -1,0 +1,9 @@
+window { background-color: transparent; }
+
+.dashboard, .wifi-menu-box, .bt-menu-box {
+  background-color: rgba($bg, 0.55);
+  background-image: linear-gradient(135deg, rgba(white, 0.12), rgba(white, 0.02) 45%, rgba($primary, 0.10));
+  border: 2px solid rgba($primary, 0.85);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(white, 0.18);
+}

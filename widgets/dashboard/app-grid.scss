@@ -1,0 +1,37 @@
+.app-grid-wrapper {
+    background-color: rgba($surface, 0.45);
+    padding: 10px;
+    border-radius:10px;
+}
+
+.app-btn {
+    padding: 5px 10px 5px 5px;
+    font-size: 22px;
+    background-color: rgba($surface2, 0.55);
+    transition: all 200ms ease-in-out;
+}
+
+.record-btn {
+background-color: rgba($surface2, 0.55);
+color: $blue;
+padding-right: 15px;
+}
+
+.record-btn:hover {
+background-color: rgba($primary, 0.30);
+}
+
+.record-btn.recording {
+color: $red;
+background-color: rgba($red, 0.25);
+padding-right: 13px;
+}
+
+.app-btn.not-recording{
+  padding-right: 13px;
+}
+
+.app-btn:hover {
+    background-color: rgba($primary, 0.30);
+    color: $muted;
+}

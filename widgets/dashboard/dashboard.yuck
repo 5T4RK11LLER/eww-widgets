@@ -1,0 +1,14 @@
+(defwindow dashboard
+  :monitor 0
+  :geometry (geometry :x "0.4%" :y "0.8%" :width "300px" :height "75%" :anchor "top left")
+  :stacking "overlay"
+  :exclusive false
+  (dashboard-content))
+
+(defwidget dashboard-content []
+  (box :class "dashboard" :orientation "v" :space-evenly false
+    (profile-section)
+    (app-grid)
+    (quick-actions)
+    (system-stats)
+))

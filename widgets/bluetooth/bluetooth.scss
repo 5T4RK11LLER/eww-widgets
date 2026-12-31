@@ -1,0 +1,105 @@
+.bt-menu-box {
+  background-color: $bg;
+  color: $fg;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid $primary;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+
+  .bt-header {
+    background-color: rgba($surface, 0.45);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+
+    .bt-title {
+      font-weight: bold;
+      font-size: 14px;
+      color: $fg;
+    }
+
+    .bt-power-btn {
+      background-color: rgba($surface2, 0.55);
+      padding: 2px 8px;
+      min-height: 0;
+      border-radius: 6px;
+      font-size: 18px;
+      transition: all 200ms ease-in-out;
+
+      &.on {
+        color: $green;
+      }
+
+      &.off {
+        color: $red;
+      }
+
+      &:hover {
+        background-color: rgba($primary, 0.30);
+      }
+    }
+
+    .bt-refresh-btn {
+      background-color: rgba($surface2, 0.55);
+      color: $primary;
+      padding: 2px 6px;
+      min-height: 0;
+      border-radius: 6px;
+      font-size: 20px;
+      transition: all 200ms ease-in-out;
+
+      &:hover {
+        background-color: rgba($primary, 0.30);
+      }
+    }
+  }
+
+  .bt-item {
+    background-color: rgba($surface, 0.45);
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: all 200ms ease-in-out;
+    min-width: 240px;
+
+    &:hover {
+      background-color: rgba($surface2, 0.55);
+    }
+
+    &.active {
+      background-color: $primary;
+      color: $bg;
+
+      .bt-icon, .bt-name, .bt-status-tag {
+        color: $bg;
+      }
+    }
+
+    .bt-icon {
+      font-size: 20px;
+      color: $blue;
+    }
+
+    .bt-name {
+      font-size: 12px;
+      color: $fg;
+    }
+
+    .bt-status-tag {
+      font-size: 10px;
+      font-weight: bold;
+      color: $muted;
+    }
+  }
+
+  .bt-feedback-box {
+    background-color: rgba($surface, 0.45);
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    .bt-feedback-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: $primary;
+    }
+  }
+}

@@ -1,0 +1,72 @@
+;; Variables de estado
+(defvar wifi_selected_ssid "")
+(defvar wifi_password "")
+(defvar wifi_hide_pass true)
+(defvar wifi_feedback_msg "")
+
+;; Consulta las redes Wi-Fi cada 15 segundos
+(defpoll wifi_networks :interval "15s" "~/.config/eww/scripts/wifi-scan.sh")
+
+;; Widget del menú Wi-Fi
+(defwidget wifi-menu []
+  (box :class "wifi-menu-box" :orientation "v" :space-evenly false :spacing 12
+    
+    ;; Cabecera
+    (box :class "wifi-header" :orientation "h" :space-evenly false
+      (label :text "Redes Wi-Fi Cercanas" :halign "start" :hexpand true :class "wifi-title")
+      (button :class "wifi-refresh-btn" :onclick "eww update wifi_networks=\"$(~/.config/eww/scripts/wifi-scan.sh)\"" "󰑐")
+    )
+
+    ;; Lista de redes con scroll
+    (scroll :hscroll false :vscroll true :height 220
+      (box :orientation "v" :space-evenly false :spacing 6
+        (for net in wifi_networks
+          (button :class "wifi-item ${net.active == true ? 'active' : ''}"
+                  :onclick "eww update wifi_selected_ssid='${net.ssid}'"
+            (box :orientation "h" :space-evenly false :spacing 10
+              (label :text "${net.active == true ? '󰤨' : '󰤥'}" :class "wifi-icon")
+              (label :text "${net.ssid}" :class "wifi-ssid" :halign "start" :hexpand true :limit-width 18)
+              (label :text "${net.signal}%" :class "wifi-signal")
+            )
+          )
+        )
+      )
+    )
+
+    ;; Sección de introducción de contraseña y feedback
+    (box :class "wifi-connect-box" :orientation "v" :space-evenly false :spacing 8 :visible {wifi_selected_ssid != ""}
+      (label :text "Conectar a: ${wifi_selected_ssid}" :halign "start" :class "wifi-target-label")
+      
+      ;; Fila de input + botón para ver/ocultar contraseña
+      (box :orientation "h" :space-evenly false :spacing 6
+        (input :class "wifi-password-input" 
+               :placeholder "Contraseña de la red" 
+               :password wifi_hide_pass
+               :hexpand true
+               :onchange "eww update wifi_password='{}'")
+        (button :class "wifi-eye-btn" 
+        :onclick "if [ '${wifi_hide_pass}' = 'true' ]; then eww update wifi_hide_pass=false; else eww update wifi_hide_pass=true; fi"
+        {wifi_hide_pass ? "" : ""})
+      )
+
+      ;; Mensaje de feedback dinámico
+      (label :text wifi_feedback_msg :halign "start" :class "wifi-feedback-label" :visible {wifi_feedback_msg != ""})
+
+      ;; Botones de acción
+      (box :orientation "h" :space-evenly true :spacing 8
+        (button :class "wifi-btn-cancel" :onclick "eww update wifi_selected_ssid='' && eww update wifi_feedback_msg=''" "Cancelar")
+        (button :class "wifi-btn-connect" 
+        :onclick "~/.config/eww/scripts/wifi-connect.sh '${wifi_selected_ssid}' '${wifi_password}' &" 
+        "Conectar")
+      )
+    )
+  )
+)
+;; Ventana flotante
+(defwindow wifi-popup
+  :monitor 0
+  :geometry (geometry :x "0px" :y "3px" :width "300px" :anchor "top right")
+  :stacking "fg"
+  :focusable true
+  (wifi-menu)
+)

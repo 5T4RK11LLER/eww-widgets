@@ -1,0 +1,10 @@
+(defwidget profile-section []
+    (box :class "profile-section" :orientation "h" :space-evenly false :hexpand true :spacing 15
+    (box :class "profile-info" :orientation "v" :space-evenly false :hexpand true 
+      (label :class "user-icon" :text "")
+      (label :class "username" :text "starkiller"))
+    (box :class "power-col" :orientation "v" :space-evenly true :halign "end"
+      (button :class "pw-shutdown" :onclick "systemctl poweroff" "")
+      (button :class "pw-restart" :onclick "systemctl reboot" "")
+      (button :class "pw-logout" :onclick "~/.config/eww/scripts/logout.sh" "")
+      (button :class "pw-sleep" :onclick "~/.config/eww/scripts/suspend.sh" ""))))

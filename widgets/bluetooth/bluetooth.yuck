@@ -1,0 +1,57 @@
+;; Variables de estado
+(defvar bt_feedback_msg "")
+
+;; Polling de estado y dispositivos
+(defpoll bt_power :interval "3s" "~/.config/eww/scripts/bt-status.sh")
+(defpoll bt_devices :interval "10s" "~/.config/eww/scripts/bt-scan.sh")
+
+;; Widget principal del menú Bluetooth
+(defwidget bluetooth-menu []
+  (box :class "bt-menu-box" :orientation "v" :space-evenly false :spacing 12
+    
+    ;; Cabecera con interruptor de encendido y botón de refrescar
+    (box :class "bt-header" :orientation "h" :space-evenly false :spacing 8
+      (label :text "Bluetooth" :halign "start" :hexpand true :class "bt-title")
+      
+      ;; Botón Encender / Apagar Bluetooth
+      (button :class "bt-power-btn ${bt_power == 'true' ? 'on' : 'off'}"
+              :onclick "if [ '${bt_power}' = 'true' ]; then bluetoothctl power off; eww update bt_power=false; else bluetoothctl power on; eww update bt_power=true; fi"
+              {bt_power == "true" ? "󰂯" : "󰂲"})
+      
+      ;; Botón Escanear / Refrescar
+      (button :class "bt-refresh-btn" 
+              :onclick "eww update bt_feedback_msg='Escaneando...' && eww update bt_devices=\"$(~/.config/eww/scripts/bt-scan.sh)\" && eww update bt_feedback_msg=''" 
+              "󰑐")
+    )
+
+    ;; Lista de dispositivos con scroll
+    (scroll :hscroll false :vscroll true :height 220
+      (box :orientation "v" :space-evenly false :spacing 6
+        (for dev in bt_devices
+          (button :class "bt-item ${dev.connected == true ? 'active' : ''}"
+                  :onclick "~/.config/eww/scripts/bt-connect.sh '${dev.mac}' '${dev.name}' &"
+            (box :orientation "h" :space-evenly false :spacing 10
+              (label :text "${dev.connected == true ? '󰂱' : '󰂯'}" :class "bt-icon")
+              (label :text "${dev.name}" :class "bt-name" :halign "start" :hexpand true :limit-width 18)
+              (label :text "${dev.connected == true ? 'Conectado' : ''}" :class "bt-status-tag")
+            )
+          )
+        )
+      )
+    )
+
+    ;; Mensaje de feedback dinámico
+    (box :class "bt-feedback-box" :visible {bt_feedback_msg != ""}
+      (label :text bt_feedback_msg :halign "start" :class "bt-feedback-label")
+    )
+  )
+)
+
+;; Ventana flotante
+(defwindow bluetooth-popup
+  :monitor 0
+  :geometry (geometry :x "0px" :y "3px" :width "300px" :anchor "top right")
+  :stacking "fg"
+  :focusable true
+  (bluetooth-menu)
+)
